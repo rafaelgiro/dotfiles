@@ -17,3 +17,5 @@ eval "$(starship init zsh)"
 # NVM
 export NVM_DIR=~/.nvm
 source $(brew --prefix nvm)/nvm.sh
+
+[[ -s "/Users/rafaelgiro/.gvm/scripts/gvm" ]] && source "/Users/rafaelgiro/.gvm/scripts/gvm"
