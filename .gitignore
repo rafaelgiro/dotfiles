@@ -1,0 +1,6 @@
+# Credential-bearing / machine-local tool state
+gh/
+cagent/
+
+# macOS
+.DS_Store

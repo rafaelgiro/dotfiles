@@ -1,0 +1,26 @@
+diff --git a/cursor_sweep.glsl b/cursor_sweep.glsl
+index 986bb86..9a39e3c 100644
+--- a/cursor_sweep.glsl
++++ b/cursor_sweep.glsl
+@@ -213,7 +213,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord){
+         newColor = mix(newColor, trail, trailAlpha);
+ 
+         // Punch hole
+-        newColor = mix(newColor, fragColor, step(sdfCurrentCursor, 0.));
++        newColor = mix(newColor, fragColor, antialising(sdfCurrentCursor));
+     }
+ 
+ 
+diff --git a/cursor_warp.glsl b/cursor_warp.glsl
+index 1860c50..8abacaa 100644
+--- a/cursor_warp.glsl
++++ b/cursor_warp.glsl
+@@ -300,7 +300,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord){
+         newColor = mix(newColor, vec4(trail.rgb, newColor.a), finalAlpha);
+ 
+         // punch hole on the trail, so current cursor is drawn on top
+-        newColor = mix(newColor, fragColor, step(sdfCurrentCursor, 0.));
++        newColor = mix(newColor, fragColor, antialising(sdfCurrentCursor, BLUR));
+ 
+     }
+ 

@@ -1,0 +1,53 @@
+custom-shader = shaders/cursor_warp.glsl
+custom-shader-animation = always
+
+macos-titlebar-style = tabs
+macos-window-buttons = hidden
+macos-titlebar-proxy-icon = hidden
+font-family = "Mononoki Nerd Font Mono"
+font-family-bold = "Mononoki Nerd Font Mono Bold"
+font-family-italic = "Mononoki Nerd Font Mono Italic"
+font-size = 16
+# font-thicken = true
+
+cursor-style = bar
+cursor-style-blink = true
+confirm-close-surface = false
+window-show-tab-bar = auto
+
+# Background and foreground colors
+background = #1c1e26
+foreground = #fadad1
+
+# Standard colors
+palette = 0=#1c1e26
+palette = 1=#e95678
+palette = 2=#29d398
+palette = 3=#fab795
+palette = 4=#26bbd9
+palette = 5=#ee64ac
+palette = 6=#59e3e3
+palette = 7=#fadad1
+
+# Bright colors
+palette = 8=#6c6f93
+palette = 9=#ec6a88
+palette = 10=#3fdaa4
+palette = 11=#fbc3a7
+palette = 12=#3fc4de
+palette = 13=#f075b5
+palette = 14=#6be4e6
+palette = 15=#fadad1
+
+
+background-opacity = 0.92
+background-blur = true
+window-save-state = always
+macos-option-as-alt = true
+macos-icon-frame = beige
+macos-icon-ghost-color = #e95678
+window-padding-x = 12
+window-padding-balance = true
+unfocused-split-opacity = 0.85
+split-divider-color = #1A1C23
+window-decoration = none
