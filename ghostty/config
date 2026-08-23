@@ -8,7 +8,8 @@ font-family = "Mononoki Nerd Font Mono"
 font-family-bold = "Mononoki Nerd Font Mono Bold"
 font-family-italic = "Mononoki Nerd Font Mono Italic"
 font-size = 16
-# font-thicken = true
+font-thicken = true
+font-thicken-strength = 128
 
 cursor-style = bar
 cursor-style-blink = true
@@ -40,7 +41,7 @@ palette = 14=#6be4e6
 palette = 15=#fadad1
 
 
-background-opacity = 0.92
+background-opacity = 0.8
 background-blur = true
 window-save-state = always
 macos-option-as-alt = true

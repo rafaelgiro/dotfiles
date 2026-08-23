@@ -13,6 +13,7 @@ local extra_transparent = {
   "WinBar",
   "WinBarNC",
   "MsgArea",
+  "LspInlayHint",
 }
 
 -- Clears the background of every group painted in the theme's Normal background, so plugin
@@ -37,7 +38,39 @@ local function make_transparent()
   end
 end
 
+local function transparent_lualine_theme()
+  package.loaded["lualine.themes.auto"] = nil
+  local ok, theme = pcall(require, "lualine.themes.auto")
+  if not ok or type(theme) ~= "table" then
+    return "auto"
+  end
+
+  local muted = theme.normal and theme.normal.b and theme.normal.b.fg
+  local out = {}
+  for mode, sections in pairs(theme) do
+    out[mode] = {}
+    for section, hl in pairs(sections) do
+      local new = vim.deepcopy(hl)
+      if section == "a" and hl.bg then
+        new.fg = hl.bg
+      elseif mode == "inactive" and muted then
+        new.fg = muted
+      end
+      new.bg = "NONE"
+      out[mode][section] = new
+    end
+  end
+  return out
+end
+
 return {
+  {
+    "nvim-lualine/lualine.nvim",
+    opts = function(_, opts)
+      opts.options = opts.options or {}
+      opts.options.theme = transparent_lualine_theme()
+    end,
+  },
   {
     "akinsho/horizon.nvim",
     init = function()
